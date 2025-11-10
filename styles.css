@@ -1,0 +1,319 @@
+/*==============================
+  Google Fonts (already loaded via HTML)
+==============================*/
+
+/*==============================
+  Variable CSS
+==============================*/
+:root {
+  /* Colours */
+  --hue: 220; /* electric blue */
+  --second-hue: 37;
+  --first-colour: hsl(var(--hue), 100%, 40%);
+  --title-colour: hsl(var(--second-hue), 4%, 90%);
+  --text-colour: hsl(var(--second-hue), 4%, 75%);
+  --body-colour: hsl(0, 0%, 6%);
+  --container-colour: hsl(var(--second-hue), 0%, 10%);
+  --border-colour: hsl(var(--second-hue), 4%, 20%);
+  --white-colour: hsl(var(--second-hue), 0%, 100%);
+  --shadow-colour: hsla(var(--second-hue), 80%, 10%, 0.4);
+
+  /* Fonts */
+  --body-font: "Jost", sans-serif;
+  --second-font: "Raleway", sans-serif;
+
+  /* Font sizes */
+  --big-font-size: 5.5rem;
+  --h1-font-size: 2.75rem;
+  --h2-font-size: 1.75rem;
+  --h3-font-size: 1.5rem;
+  --larger-font-size: 1.25rem;
+  --large-font-size: 1.125rem;
+  --normal-font-size: 1rem;
+  --small-font-size: 0.875rem;
+  --smaller-font-size: 0.8125rem;
+
+  /* Font weights */
+  --font-medium: 500;
+  --font-semi-bold: 600;
+  --font-bold: 700;
+  --font-black: 800;
+
+  /* Transition */
+  --transition: cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+/*==============================
+  Base Styles
+==============================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, button, input, textarea {
+  color: var(--text-colour);
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at 25% 25%, hsl(220, 80%, 10%), hsl(220, 50%, 5%));
+  background-size: 400% 400%;
+  animation: gradientFlow 20s ease infinite;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  color: var(--title-colour);
+  font-family: var(--second-font);
+  font-weight: var(--font-bold);
+}
+
+ul { list-style: none; }
+
+a { text-decoration: none; }
+
+img { display: block; max-width: 100%; }
+
+button, input, textarea {
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+/*==============================
+  Section Padding
+==============================*/
+.section {
+  padding-block: 7rem 3.5rem;
+  position: relative;
+}
+
+/*==============================
+  Container
+==============================*/
+.container {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/*==============================
+  Home Section
+==============================*/
+.home-subtitle {
+  font-size: var(--h2-font-size);
+  font-weight: var(--font-semi-bold);
+  margin-bottom: 1rem;
+  color: var(--title-colour);
+  animation: slideFade 1s ease forwards;
+}
+
+.home-subtitle span { color: inherit; }
+
+.home-title {
+  font-size: 4rem;
+  font-weight: var(--font-black);
+  line-height: 1.1;
+  color: var(--white-colour);
+  -webkit-text-stroke: 1.5px var(--border-colour);
+  margin-bottom: 1rem;
+  text-shadow: 4px 4px var(--shadow-colour);
+  font-family: var(--second-font);
+  animation: slideFade 1.3s ease forwards;
+}
+
+.home-title span {
+  color: var(--first-colour);
+  -webkit-text-stroke: 1.5px var(--border-colour);
+}
+
+.home-job {
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-medium);
+  margin-bottom: 2rem;
+}
+
+.home-description {
+  max-width: 520px;
+  font-size: var(--large-font-size);
+  margin-bottom: 2.5rem;
+}
+
+.home-socials a {
+  display: inline-flex;
+  column-gap: 1.25rem;
+  color: var(--title-colour);
+  font-size: var(--h3-font-size);
+  transition: all 0.4s ease;
+}
+
+.home-socials a:hover {
+  color: var(--first-colour);
+  transform: translateY(-3px) scale(1.1);
+  text-shadow: 0 0 10px var(--first-colour);
+}
+
+/*==============================
+  Home Banner (Image + SILVER)
+==============================*/
+.home-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1;
+}
+
+.home-img-wrapper {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  border: 4px solid var(--first-colour);
+  background: var(--container-colour);
+}
+
+.home-img-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  background-color: var(--first-colour);
+  z-index: 0;
+}
+
+.home-profile {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+.home-silver {
+  font-size: 4rem;
+  font-weight: var(--font-black);
+  color: var(--first-colour);
+  -webkit-text-stroke: 1.5px black;
+  font-family: var(--second-font);
+  text-align: center;
+  animation: slideFade 1.5s ease forwards;
+}
+
+/*==============================
+  Buttons
+==============================*/
+.btns {
+  position: relative;
+  display: inline-block;
+  border: 2px solid var(--border-colour);
+  box-shadow: 4px 4px var(--shadow-colour);
+  padding: 1rem 2.5rem;
+  border-radius: 3rem;
+  background: transparent;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.7s var(--transition), box-shadow 0.4s ease;
+}
+
+.btns span { position: relative; z-index: 2; }
+
+.btns:hover {
+  color: var(--white-colour);
+  box-shadow: 0 0 25px var(--first-colour);
+}
+
+.btns::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background-color: var(--first-colour);
+  border-radius: inherit;
+  transform: scale(0.3);
+  filter: blur(10px);
+  opacity: 0;
+  transition: all 0.7s var(--transition);
+  z-index: 1;
+}
+
+.btns:hover::before {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/*==============================
+  Services Cards (Swiper)
+==============================*/
+.services-swiper .card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.services-swiper .card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+/*==============================
+  Background Shapes
+==============================*/
+.shape {
+  position: absolute;
+  z-index: -10;
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-3 { animation: rotate 40s linear infinite; }
+
+/*==============================
+  Animations
+==============================*/
+@keyframes slideFade {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*==============================
+  Responsive
+==============================*/
+@media screen and (max-width: 768px) {
+  :root {
+    --big-font-size: 3.5rem;
+    --h1-font-size: 2rem;
+    --h2-font-size: 1.5rem;
+    --h3-font-size: 1.25rem;
+  }
+
+  .home-title { font-size: var(--h1-font-size); }
+  .home-silver { font-size: 2.5rem; }
+  .home-img-wrapper { width: 200px; height: 200px; }
+  .btns { padding: 0.8rem 2rem; }
+}
